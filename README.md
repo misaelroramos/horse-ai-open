@@ -17,13 +17,14 @@ Los modelos se desarrollaron con **datos sintéticos** (heredabilidad conocida) 
 
 **Con resultados reales.** El predictor de campeones aprende con las ferias de 2025 y se mide en las de 2026, entre caballos que llegaron a puesto. "Título" incluye campeones y reservados.
 
-| | AUC | Con título en el 10 % mejor puntuado |
-|---|---|---|
-| Modelo (XGBoost) | 0,62 (IC 95 % 0,58–0,66) | 29 % |
-| Solo la tasa del padre | 0,51 | 22 % |
-| Promedio | 0,50 | 17 % |
+| Caballos de 2026 | AUC (IC 95 %) | Con título en el 10 % mejor puntuado | Con título en el grupo |
+|---|---|---|---|
+| Todos (1.224) | 0,62 (0,58–0,66) | 29 % | 17 % |
+| **Solo los que el modelo nunca había visto (698)** | **0,52 (0,45–0,59)** | **19 %** | **13 %** |
 
-Es una señal real pero modesta: el pedigrí ayuda a ordenar, no adivina campeones. Detalle en [`docs/PREDICTOR.md`](docs/PREDICTOR.md).
+**Lo que cuenta es la segunda fila.** 526 de los 1.224 caballos ya estaban en el entrenamiento de 2025, y eso inflaba el primer resultado. En caballos nuevos, que es el caso de una cría por nacer, el modelo **casi no supera al azar** (0,50). Con validación por caballo sobre todas las temporadas, el AUC es 0,58 (0,55–0,61). Por ahora no sirve para elegir cruces por su probabilidad de título; mejorarlo es el siguiente paso.
+
+[`docs/PREDICTOR.md`](docs/PREDICTOR.md) y el cuaderno todavía muestran la medición con todos los caballos.
 
 **Con datos sintéticos:**
 
@@ -41,7 +42,7 @@ Estos números validan el método, **no** predicen caballos reales.
 - `modelo.py`: líneas base, XGBoost y cuantiles con calibración conformal (CQR).
 - `blup.py`: modelo animal (BLUP), el método clásico de mejoramiento genético.
 - `cruces.py`: calculadora de cruces con nivel de evidencia (baja/media/alta).
-- `predictor_campeones.py`: probabilidad de título de un cruce, a partir de ferias reales.
+- `predictor_campeones.py`: probabilidad de título a partir de ferias reales (experimental, ver Estado).
 - `ferias.py`, `ingesta.py`, `base_datos.py`: lectura de resultados y pedigríes, y carga a DuckDB.
 - [`sql/sementales_por_premios.sql`](sql/sementales_por_premios.sql): análisis de sementales según los premios de sus crías.
 - [`notebooks/horse_ai_colab.ipynb`](notebooks/horse_ai_colab.ipynb): recorrido del método con caballos simulados ([abrir en Colab](https://colab.research.google.com/drive/1Il0WjUXP_YQmx72dAKo27Fp7swoMb2Dv?usp=sharing)).
@@ -85,13 +86,14 @@ The models were developed on **synthetic data** (known heritability) and then te
 
 **On real results.** The champion predictor learns from 2025 shows and is tested on 2026, among horses that placed. "Title" includes champions and reserve champions.
 
-| | AUC | Title winners in the model's top 10% |
-|---|---|---|
-| Model (XGBoost) | 0.62 (95% CI 0.58–0.66) | 29% |
-| Sire's rate alone | 0.51 | 22% |
-| Average | 0.50 | 17% |
+| 2026 horses | AUC (95% CI) | Title winners in the model's top 10% | Title winners in the group |
+|---|---|---|---|
+| All (1,224) | 0.62 (0.58–0.66) | 29% | 17% |
+| **Only horses the model had never seen (698)** | **0.52 (0.45–0.59)** | **19%** | **13%** |
 
-The signal is real but modest: pedigree helps rank options, it does not pick champions. Details (in Spanish) in [`docs/PREDICTOR.md`](docs/PREDICTOR.md).
+**The second row is the one that counts.** 526 of the 1,224 horses were already in the 2025 training data, which inflated the first result. On new horses, which is the case of an unborn foal, the model is **barely better than chance** (0.50). With validation grouped by horse across all seasons, AUC is 0.58 (0.55–0.61). For now it should not be used to choose matings by title probability; improving it is the next step.
+
+[`docs/PREDICTOR.md`](docs/PREDICTOR.md) and the notebook (both in Spanish) still show the measurement on all horses.
 
 **On synthetic data:**
 
@@ -109,7 +111,7 @@ These numbers validate the method; they say nothing about real horses.
 - `modelo.py`: baselines, XGBoost and quantiles with conformal calibration (CQR).
 - `blup.py`: animal model (BLUP), the classic method in animal breeding.
 - `cruces.py`: mating calculator with evidence level (low/medium/high).
-- `predictor_campeones.py`: title probability for a mating, learned from real shows.
+- `predictor_campeones.py`: title probability learned from real shows (experimental, see Status).
 - `ferias.py`, `ingesta.py`, `base_datos.py`: parsing of results and pedigrees, and loading into DuckDB.
 - [`sql/sementales_por_premios.sql`](sql/sementales_por_premios.sql): stallion analysis based on their offspring's prizes.
 - [`notebooks/horse_ai_colab.ipynb`](notebooks/horse_ai_colab.ipynb): walkthrough on simulated horses, in Spanish ([open in Colab](https://colab.research.google.com/drive/1Il0WjUXP_YQmx72dAKo27Fp7swoMb2Dv?usp=sharing)).
