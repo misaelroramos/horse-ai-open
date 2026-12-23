@@ -1,0 +1,19 @@
+# Datos y credenciales: NUNCA al repo
+data/
+.env
+*.env
+secrets/
+models/*.pkl
+models/*.json
+models/*.pt
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.ipynb_checkpoints/
+.DS_Store
+
+# Base local DuckDB (derivada de data/, contiene datos reales)
+*.duckdb
+*.duckdb.wal

@@ -1,0 +1,9 @@
+[project]
+name = "horse-ai"
+version = "0.1.0"
+description = "Modelo predictivo de cruces para caballo criollo colombiano (trocha, trote y galope, paso fino)"
+requires-python = ">=3.11"
+dependencies = ["pandas", "numpy", "scikit-learn", "xgboost", "networkx", "matplotlib", "openpyxl", "duckdb", "pytest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
