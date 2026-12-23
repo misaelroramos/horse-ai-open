@@ -24,7 +24,7 @@ Los modelos se desarrollaron con **datos sintéticos** (heredabilidad conocida) 
 
 **Lo que cuenta es la segunda fila.** 526 de los 1.224 caballos ya estaban en el entrenamiento de 2025, y eso inflaba el primer resultado. En caballos nuevos, que es el caso de una cría por nacer, el modelo **casi no supera al azar** (0,50). Con validación por caballo sobre todas las temporadas, el AUC es 0,58 (0,55–0,61). Por ahora no sirve para elegir cruces por su probabilidad de título; mejorarlo es el siguiente paso.
 
-[`docs/PREDICTOR.md`](docs/PREDICTOR.md) y el cuaderno todavía muestran la medición con todos los caballos.
+Detalle en [`docs/PREDICTOR.md`](docs/PREDICTOR.md).
 
 **Con datos sintéticos:**
 
@@ -93,7 +93,7 @@ The models were developed on **synthetic data** (known heritability) and then te
 
 **The second row is the one that counts.** 526 of the 1,224 horses were already in the 2025 training data, which inflated the first result. On new horses, which is the case of an unborn foal, the model is **barely better than chance** (0.50). With validation grouped by horse across all seasons, AUC is 0.58 (0.55–0.61). For now it should not be used to choose matings by title probability; improving it is the next step.
 
-[`docs/PREDICTOR.md`](docs/PREDICTOR.md) and the notebook (both in Spanish) still show the measurement on all horses.
+Details (in Spanish) in [`docs/PREDICTOR.md`](docs/PREDICTOR.md).
 
 **On synthetic data:**
 
